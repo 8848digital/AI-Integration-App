@@ -146,6 +146,12 @@ app_license = "mit"
 # 	}
 # }
 
+doc_events = {
+	"Communication": {
+		"after_insert": "ai_integration_app.api.industry_interaction.on_communication_received"
+	}
+}
+
 # Scheduled Tasks
 # ---------------
 
@@ -166,6 +172,14 @@ app_license = "mit"
 # 		"ai_integration_app.tasks.monthly"
 # 	],
 # }
+
+scheduler_events = {
+	"cron": {
+		"*/1 * * * *": [
+			"frappe.email.doctype.email_account.email_account.pull"
+		]
+	}
+}
 
 # Testing
 # -------
